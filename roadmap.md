@@ -1,7 +1,7 @@
 # Requested updates
 
-- [x] Replace the display artwork with the uploaded RainLoot banner and fit its border to the native wide image ratio.
-- [x] Replace the headline, subtitle and three steps with the supplied RainLoot copy.
-- [x] Move Get Started below the How does it work section while preserving its link and interaction.
-- [x] Update remaining Revolut references and page metadata for RainLoot.
-- [x] Check the finished layout and Get Started destination at phone and desktop sizes.
+- [x] Keep all existing colours and gradients unchanged.
+- [x] Replace the framed banner with the supplied transparent RainLoot logo.
+- [x] Use the approved narrow-column structure, compact numbered steps and reference-inspired typography.
+- [x] Remove the standalone Instant payout and Protected row.
+- [ ] Check desktop and phone layouts, page entrance and Get Started navigation.

@@ -1,15 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  Gamepad2,
-  ShieldCheck,
-  UserRoundPlus,
-  WalletCards,
-  Zap,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-import heroAsset from "@/assets/rainloot-banner.jpeg.asset.json";
+import logoAsset from "@/assets/rainloot-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 
 // Change this to your own link whenever you're ready.
@@ -31,17 +24,14 @@ export const Route = createFileRoute("/")({
 
 const steps = [
   {
-    icon: UserRoundPlus,
     title: "Sign up to RainLoot",
     text: "Available on iOS & Android – takes less than 60 seconds",
   },
   {
-    icon: Gamepad2,
     title: "Test games to start earning",
     text: "Pro tip: complete 1 offer to unlock the paid-to-scroll mode!",
   },
   {
-    icon: WalletCards,
     title: "Cash out your earnings",
     text: "Instant payouts: PayPal, crypto & bank transfer",
   },
@@ -130,121 +120,104 @@ function Index() {
   const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
 
   return (
-    <main className="page-fade bg-app min-h-screen px-4 pb-8 pt-6 text-foreground sm:pt-10">
-      <div className="rise-in glass relative mx-auto w-full max-w-md overflow-hidden rounded-[30px] border border-border bg-card" style={delay(60)}>
-        <div className="px-5 pb-6 pt-5">
+    <main className="page-fade bg-app min-h-screen px-5 pb-8 pt-5 text-foreground sm:pt-8">
+      <div className="mx-auto w-full max-w-[380px]">
+        <div className="rise-in flex min-h-11 justify-center" style={delay(40)}>
           <div
-            className="frame-hairline rise-in relative overflow-hidden rounded-[14px] bg-secondary"
-            style={delay(80)}
+            className={`claim-fade flex max-w-full items-center gap-2 rounded-2xl border border-border bg-secondary px-3 py-2 text-[11px] sm:text-[12px] ${
+              visible ? "translate-y-0 opacity-100 blur-0" : "translate-y-0.5 opacity-0 blur-[2px]"
+            }`}
+            aria-live="polite"
           >
-            <img
-              src={heroAsset.url}
-              alt="RainLoot"
-              width={1920}
-              height={240}
-              fetchPriority="high"
-              className="h-auto w-full"
-            />
-          </div>
-
-          <div className="rise-in mt-5 text-center" style={delay(120)}>
-            <h1 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.035em]">
-              You’re in!
-            </h1>
-            <p className="mx-auto mt-3 text-[13px] leading-[1.55] tracking-[-0.01em] text-muted-foreground sm:text-[15px]">
-              <span className="block">Your account has been approved for higher payouts.</span>
-              <span className="mt-0.5 block font-medium text-foreground/80">Register to get full access.</span>
+            <span className="relative flex h-1.5 w-1.5 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
+            </span>
+            <p className="min-w-0 leading-[1.5] text-muted-foreground">
+              <span className="font-medium text-foreground">{claim.claimant}</span> just received{" "}
+              <span className="font-semibold text-foreground tabular-nums">£{claim.amount}</span>
             </p>
           </div>
-
-          <div className="rise-in mt-4 flex justify-center" style={delay(170)}>
-            <div
-              className={`claim-fade flex max-w-full items-center gap-2 rounded-2xl bg-secondary px-3 py-2 text-[12px] ${
-                visible ? "translate-y-0 opacity-100 blur-0" : "translate-y-0.5 opacity-0 blur-[2px]"
-              }`}
-              aria-live="polite"
-            >
-              <span className="relative flex h-1.5 w-1.5 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
-              </span>
-              <p className="min-w-0 leading-[1.5] text-muted-foreground">
-                <span className="text-foreground">{claim.claimant}</span> just received{" "}
-                <span className="font-medium text-foreground tabular-nums">£{claim.amount}</span>
-              </p>
-            </div>
-          </div>
-
-          <div className="rise-in mt-5" style={delay(200)}>
-            <div className="mb-2 flex items-baseline justify-between text-[12px] tracking-[-0.005em]">
-              <span className="text-muted-foreground">Reward progress</span>
-              <span className="font-medium tabular-nums">60%</span>
-            </div>
-            <div className="relative h-2 rounded-full bg-secondary">
-              <div className="bar-fill relative h-full w-[60%] overflow-hidden rounded-full">
-                <span className="bar-shimmer absolute inset-0" />
-              </div>
-            </div>
-            <p className="mt-3 text-[11px] text-muted-foreground">Complete offers to earn!</p>
-          </div>
-
-          <section className="rise-in mt-8" style={delay(260)}>
-            <h2 className="mb-1 px-1 text-[15px] font-semibold tracking-[-0.015em]">
-              How does it work?
-            </h2>
-            <ol>
-              {steps.map((s, i) => (
-                <li key={s.title} className="relative flex items-center gap-3.5 px-1 py-3.5">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand/30 to-brand-glow/20 ring-1 ring-border">
-                    <s.icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[15px] font-medium leading-5 tracking-[-0.015em]">{s.title}</p>
-                    <p className="mt-0.5 text-[13px] leading-[1.35] text-muted-foreground">{s.text}</p>
-                  </div>
-                  {i < steps.length - 1 && (
-                    <span className="absolute bottom-0 left-0 right-0 h-px bg-border" />
-                  )}
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <div className="rise-in mt-6" style={delay(320)}>
-            {/* A plain form GET keeps the first tap reliable in TikTok's
-                webview, without JavaScript navigation or opening a new tab. */}
-            <form action={GET_STARTED_URL} method="get" className="mx-auto w-[92%]">
-              {cacheBuster ? <input type="hidden" name="cb" value={cacheBuster} /> : null}
-              <Button
-                type="submit"
-                className="btn-lift h-[52px] w-full gap-3 rounded-full text-[18px] font-bold ring-1 ring-primary/30"
-              >
-                Get Started
-                <ArrowRight aria-hidden="true" />
-              </Button>
-            </form>
-          </div>
-
-          <div
-            className="rise-in mt-5 flex items-center justify-center gap-6 border-t border-border pt-5 text-[13px] text-muted-foreground"
-            style={delay(360)}
-          >
-            <span className="flex items-center gap-1.5">
-              <Zap className="h-4 w-4" strokeWidth={1.75} />
-              Instant payout
-            </span>
-            <span className="h-3 w-px bg-border" />
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
-              Protected
-            </span>
-          </div>
         </div>
-      </div>
 
-      <p className="rise-in mx-auto mt-5 max-w-md text-center text-[11px] leading-4 text-muted-foreground/70" style={delay(400)}>
-        Not affiliated with TikTok or RainLoot.
-      </p>
+        <div className="rise-in mx-auto mt-6 w-[240px] max-w-[80%]" style={delay(90)}>
+          <img
+            src={logoAsset.url}
+            alt="RainLoot"
+            width={824}
+            height={192}
+            fetchPriority="high"
+            className="h-auto w-full"
+          />
+        </div>
+
+        <header className="rise-in mt-5 text-center" style={delay(140)}>
+          <h1 className="text-[32px] font-extrabold leading-[1.15] tracking-[-0.035em]">
+            You’re in!
+          </h1>
+          <p className="mx-auto mt-3 max-w-[340px] text-[13px] font-normal leading-[1.6]">
+            <span className="block text-muted-foreground">Your account has been approved for higher payouts.</span>
+            <span className="mt-0.5 block text-muted-foreground">Register to get full access.</span>
+          </p>
+        </header>
+
+        <div className="rise-in mx-2 mt-6" style={delay(200)}>
+          <div className="mb-2 flex items-baseline justify-between text-[11px]">
+            <span className="text-muted-foreground">Reward progress</span>
+            <span className="font-semibold tabular-nums">60%</span>
+          </div>
+          <div className="relative h-2 rounded-full bg-secondary">
+            <div className="bar-fill relative h-full w-[60%] overflow-hidden rounded-full">
+              <span className="bar-shimmer absolute inset-0" />
+            </div>
+          </div>
+          <p className="mt-2 text-[11px] text-muted-foreground">Complete offers to earn!</p>
+        </div>
+
+        <section
+          className="rise-in glass mt-6 rounded-[18px] border border-border bg-card px-4 pb-1 pt-5"
+          style={delay(260)}
+          aria-labelledby="steps-heading"
+        >
+          <h2 id="steps-heading" className="mb-1 text-center text-[10px] font-bold uppercase leading-4 tracking-[0.2em] text-muted-foreground">
+            How does it work?
+          </h2>
+          <ol>
+            {steps.map((step, i) => (
+              <li key={step.title} className="relative flex items-start gap-3 py-4">
+                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-linear-to-br from-brand/30 to-brand-glow/20 text-[12px] font-semibold ring-1 ring-border" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[14px] font-semibold leading-[1.4] tracking-[-0.02em]">{step.title}</p>
+                  <p className="mt-0.5 text-[12px] font-normal leading-[1.45] text-muted-foreground">{step.text}</p>
+                </div>
+                {i < steps.length - 1 && (
+                  <span className="absolute bottom-0 left-0 right-0 h-px bg-border" />
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <div className="rise-in mt-5" style={delay(320)}>
+          {/* A plain form GET keeps navigation in the same webview. */}
+          <form action={GET_STARTED_URL} method="get" className="mx-auto w-[94%]">
+            {cacheBuster ? <input type="hidden" name="cb" value={cacheBuster} /> : null}
+            <Button
+              type="submit"
+              className="btn-lift h-[50px] w-full gap-3 rounded-[14px] text-[16px] font-bold ring-1 ring-primary/30"
+            >
+              Get Started
+              <ArrowRight aria-hidden="true" />
+            </Button>
+          </form>
+        </div>
+
+        <p className="rise-in mt-6 text-center text-[11px] leading-4 text-muted-foreground/70" style={delay(380)}>
+          Not affiliated with TikTok or RainLoot.
+        </p>
+      </div>
     </main>
   );
 }
