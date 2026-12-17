@@ -1,10 +1,7 @@
 # Requested updates
 
-- [x] Replace the display artwork with the uploaded image, preserving its inset size.
-- [x] Keep the 60% progress shine animated with a soft forward fade.
-- [x] Expand notification names and keep a single claim line with no timestamp.
-- [x] Label the main button "Get Started" with the arrow.
-- [x] Subtitle reads "Complete simple tasks & get rewarded instantly!" on one line.
-- [x] Whole page and every element fade in smoothly on load or refresh.
-- [x] Drop X from surname initials; make £20–£50 the most common claim amount.
-- [x] Cache-buster still reaches the destination and the page loads with no console errors.
+- [x] Replace the display artwork with the uploaded RainLoot banner and fit its border to the native wide image ratio.
+- [x] Replace the headline, subtitle and three steps with the supplied RainLoot copy.
+- [x] Move Get Started below the How does it work section while preserving its link and interaction.
+- [x] Update remaining Revolut references and page metadata for RainLoot.
+- [x] Check the finished layout and Get Started destination at phone and desktop sizes.

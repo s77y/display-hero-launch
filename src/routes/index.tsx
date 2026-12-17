@@ -2,14 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  CreditCard,
-  Mail,
+  Gamepad2,
   ShieldCheck,
-  Smartphone,
+  UserRoundPlus,
+  WalletCards,
   Zap,
 } from "lucide-react";
 
-import heroAsset from "@/assets/rev3.png.asset.json";
+import heroAsset from "@/assets/rainloot-banner.jpeg.asset.json";
 import { Button } from "@/components/ui/button";
 
 // Change this to your own link whenever you're ready.
@@ -18,10 +18,10 @@ export const GET_STARTED_URL = "/start";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Get £750 with Revolut — Rewards" },
-      { name: "description", content: "Complete simple tasks and get rewarded to your Revolut account." },
-      { property: "og:title", content: "Get £750 with Revolut" },
-      { property: "og:description", content: "Complete simple tasks & get rewarded instantly." },
+      { title: "You’re in! — RainLoot" },
+      { name: "description", content: "Your RainLoot account has been approved for higher payouts. Register to get full access." },
+      { property: "og:title", content: "You’re in! — RainLoot" },
+      { property: "og:description", content: "Register for full access to higher payouts with RainLoot." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -30,9 +30,21 @@ export const Route = createFileRoute("/")({
 });
 
 const steps = [
-  { icon: Mail, title: "Confirm your details", text: "Get reward updates and access limited-time boosts." },
-  { icon: Smartphone, title: "Complete 2–3 partner offers", text: "Choose from simple offers to qualify for the promotion." },
-  { icon: CreditCard, title: "Get your Revolut reward!", text: "Receive your reward directly into your Revolut account." },
+  {
+    icon: UserRoundPlus,
+    title: "Sign up to RainLoot",
+    text: "Available on iOS & Android – takes less than 60 seconds",
+  },
+  {
+    icon: Gamepad2,
+    title: "Test games to start earning",
+    text: "Pro tip: complete 1 offer to unlock the paid-to-scroll mode!",
+  },
+  {
+    icon: WalletCards,
+    title: "Cash out your earnings",
+    text: "Instant payouts: PayPal, crypto & bank transfer",
+  },
 ];
 
 
@@ -122,45 +134,27 @@ function Index() {
       <div className="rise-in glass relative mx-auto w-full max-w-md overflow-hidden rounded-[30px] border border-border bg-card" style={delay(60)}>
         <div className="px-5 pb-6 pt-5">
           <div
-            className="frame-hairline rise-in relative overflow-hidden rounded-[22px] bg-secondary"
+            className="frame-hairline rise-in relative overflow-hidden rounded-[14px] bg-secondary"
             style={delay(80)}
           >
             <img
               src={heroAsset.url}
-              alt="Revolut promotional artwork"
+              alt="RainLoot"
               width={1920}
-              height={1080}
-              className="aspect-video w-full object-cover"
+              height={240}
+              fetchPriority="high"
+              className="h-auto w-full"
             />
           </div>
 
-          <div className="rise-in mt-6 text-center" style={delay(120)}>
+          <div className="rise-in mt-5 text-center" style={delay(120)}>
             <h1 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.035em]">
-              Get £750 with Revolut
+              You’re in!
             </h1>
-            <p className="mx-auto mt-2.5 whitespace-nowrap text-[15px] leading-[1.45] tracking-[-0.01em] text-muted-foreground">
-              Complete simple tasks &amp; get rewarded instantly!
+            <p className="mx-auto mt-3 text-[13px] leading-[1.55] tracking-[-0.01em] text-muted-foreground sm:text-[15px]">
+              <span className="block">Your account has been approved for higher payouts.</span>
+              <span className="mt-0.5 block font-medium text-foreground/80">Register to get full access.</span>
             </p>
-          </div>
-
-          <div className="rise-in mt-5" style={delay(140)}>
-            {/* Plain anchor (no JS navigation, no _blank) so TikTok's webview
-                treats the tap as safe; the form below is a fallback path since
-                webviews almost always let form submissions through. */}
-            <form
-              action={GET_STARTED_URL}
-              method="get"
-              className="mx-auto w-[92%]"
-            >
-              {cacheBuster ? <input type="hidden" name="cb" value={cacheBuster} /> : null}
-              <Button
-                type="submit"
-                className="btn-lift h-[52px] w-full gap-3 rounded-full text-[18px] font-bold ring-1 ring-primary/30"
-              >
-                Get Started
-                <ArrowRight aria-hidden="true" />
-              </Button>
-            </form>
           </div>
 
           <div className="rise-in mt-4 flex justify-center" style={delay(170)}>
@@ -216,9 +210,24 @@ function Index() {
             </ol>
           </section>
 
+          <div className="rise-in mt-6" style={delay(320)}>
+            {/* A plain form GET keeps the first tap reliable in TikTok's
+                webview, without JavaScript navigation or opening a new tab. */}
+            <form action={GET_STARTED_URL} method="get" className="mx-auto w-[92%]">
+              {cacheBuster ? <input type="hidden" name="cb" value={cacheBuster} /> : null}
+              <Button
+                type="submit"
+                className="btn-lift h-[52px] w-full gap-3 rounded-full text-[18px] font-bold ring-1 ring-primary/30"
+              >
+                Get Started
+                <ArrowRight aria-hidden="true" />
+              </Button>
+            </form>
+          </div>
+
           <div
             className="rise-in mt-5 flex items-center justify-center gap-6 border-t border-border pt-5 text-[13px] text-muted-foreground"
-            style={delay(320)}
+            style={delay(360)}
           >
             <span className="flex items-center gap-1.5">
               <Zap className="h-4 w-4" strokeWidth={1.75} />
@@ -233,8 +242,8 @@ function Index() {
         </div>
       </div>
 
-      <p className="rise-in mx-auto mt-5 max-w-md text-center text-[11px] leading-4 text-muted-foreground/70" style={delay(380)}>
-        Not affiliated with TikTok or Revolut.
+      <p className="rise-in mx-auto mt-5 max-w-md text-center text-[11px] leading-4 text-muted-foreground/70" style={delay(400)}>
+        Not affiliated with TikTok or RainLoot.
       </p>
     </main>
   );
